@@ -59,6 +59,66 @@ const fileToFileUpload = async (file: File): Promise<FileUpload> => {
   });
 };
 
+const UNILAB_VISION_APPLY_FORM_NAME = 'unilab_vision_apply';
+
+const isTeamSelectionField = (field: FormField) => {
+  const trLabel = field.label?.tr || '';
+  const enLabel = field.label?.en || '';
+  return (
+    /hangi ekibimizde yer almak istersiniz/i.test(trLabel) ||
+    /which team.*(join|be part of)/i.test(enLabel) ||
+    /team/i.test(field.field_key) ||
+    /ekip/i.test(field.field_key)
+  );
+};
+
+const buildEnhancedFields = (formName: string, formConfigId: string, formFields: FormField[]): FormField[] => {
+  if (formName !== UNILAB_VISION_APPLY_FORM_NAME) return formFields;
+
+  const alreadyHasReasonsField = formFields.some(
+    (f) => f.field_key === 'join_reasons' || f.field_key === 'katilim_nedenleri'
+  );
+  if (alreadyHasReasonsField) return formFields;
+
+  const nowIso = new Date().toISOString();
+  const reasonsField: FormField = {
+    id: '__local_join_reasons__',
+    form_config_id: formConfigId,
+    field_key: 'join_reasons',
+    field_type: 'textarea',
+    label: {
+      tr: 'UNILAB Vision ekibine katılmak istemenizin temel nedenleri nelerdir?',
+      en: 'What are your main reasons for wanting to join the UNILAB Vision team?',
+    },
+    placeholder: {
+      tr: 'Lütfen kısaca açıklayın...',
+      en: 'Please briefly explain...',
+    },
+    is_required: true,
+    validation_rules: undefined, // no character limit
+    options: undefined,
+    sort_order: 0,
+    grid_columns: 2,
+    is_active: true,
+    created_at: nowIso,
+    updated_at: nowIso,
+  };
+
+  const teamIdx = formFields.findIndex(isTeamSelectionField);
+  const enhanced = [...formFields];
+
+  if (teamIdx >= 0) {
+    const beforeSort = enhanced[teamIdx]?.sort_order ?? teamIdx + 1;
+    reasonsField.sort_order = Math.max(0, beforeSort - 1);
+    enhanced.splice(teamIdx, 0, reasonsField);
+  } else {
+    // Fallback: put near top if we can't find the team field
+    reasonsField.sort_order = (enhanced[0]?.sort_order ?? 0) - 1;
+    enhanced.unshift(reasonsField);
+  }
+
+  return enhanced;
+};
 // Multi-Select Component
 interface MultiSelectProps {
   options: string[];
@@ -212,6 +272,8 @@ export default function DynamicForm({ formName, locale = 'tr' }: DynamicFormProp
   // Ref'ler her field için - Fixed ref callback
   const fieldRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
+  const isUnilabVisionApplyForm = formName === UNILAB_VISION_APPLY_FORM_NAME;
+
   const loadFormData = useCallback(async () => {
     setIsLoading(true);
     try {
@@ -224,11 +286,12 @@ export default function DynamicForm({ formName, locale = 'tr' }: DynamicFormProp
       }
       setConfig(formConfig);
       const formFields = await getFormFields(formConfig.id);
-      setFields(formFields);
+      const enhancedFields = buildEnhancedFields(formName, formConfig.id, formFields);
+      setFields(enhancedFields);
 
       // Initialize form data with default values
       const initialData: Record<string, FormDataValue> = {};
-      formFields.forEach(field => {
+      enhancedFields.forEach(field => {
         if (field.field_type === 'checkbox') {
           initialData[field.field_key] = false;
         } else if (field.field_type === 'multiselect') {
@@ -493,6 +556,7 @@ export default function DynamicForm({ formName, locale = 'tr' }: DynamicFormProp
     const placeholder = field.placeholder?.[locale] || field.placeholder?.['tr'] || '';
     const hasError = !!errors[field.field_key];
     const value = formData[field.field_key] || '';
+    const showTeamRAndDWarning = isUnilabVisionApplyForm && isTeamSelectionField(field);
 
     const inputClassName = `w-full px-4 py-3 border rounded-md bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 placeholder-neutral-500 focus:ring-2 focus:ring-[#990000] focus:border-transparent transition-all duration-200 ${
       hasError ? 'border-red-500 ring-2 ring-red-200' : 'border-neutral-300 dark:border-neutral-600'
@@ -530,6 +594,18 @@ export default function DynamicForm({ formName, locale = 'tr' }: DynamicFormProp
                 ))}
               </select>
             </div>
+            {showTeamRAndDWarning && (
+              <div className="mt-3 p-3 rounded-md border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800/40">
+                <p className="text-sm text-neutral-700 dark:text-neutral-300 flex gap-2">
+                  <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-[#990000] dark:text-white" />
+                  <span>
+                    {locale === 'en'
+                      ? 'To join our R&D team, you must first take an active role in other teams within UNILAB Vision.'
+                      : 'Ar-Ge ekibimize katılabilmek için öncelikle UNILAB Vision bünyesindeki diğer ekiplerde aktif olarak görev almanız gerekmektedir.'}
+                  </span>
+                </p>
+              </div>
+            )}
             {hasError && (
               <p className="mt-2 text-sm text-red-600 dark:text-red-400 flex items-center gap-1">
                 <AlertCircle className="w-4 h-4" />
@@ -556,6 +632,18 @@ export default function DynamicForm({ formName, locale = 'tr' }: DynamicFormProp
               placeholder={placeholder || 'Seçenekleri seçin...'}
               hasError={hasError}
             />
+            {showTeamRAndDWarning && (
+              <div className="mt-3 p-3 rounded-md border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800/40">
+                <p className="text-sm text-neutral-700 dark:text-neutral-300 flex gap-2">
+                  <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-[#990000] dark:text-white" />
+                  <span>
+                    {locale === 'en'
+                      ? 'To join our R&D team, you must first take an active role in other teams within UNILAB Vision.'
+                      : 'Ar-Ge ekibimize katılabilmek için öncelikle UNILAB Vision bünyesindeki diğer ekiplerde aktif olarak görev almanız gerekmektedir.'}
+                  </span>
+                </p>
+              </div>
+            )}
             {hasError && (
               <p className="mt-2 text-sm text-red-600 dark:text-red-400 flex items-center gap-1">
                 <AlertCircle className="w-4 h-4" />
