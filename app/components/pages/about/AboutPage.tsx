@@ -196,20 +196,8 @@ const contentData: { [key: string]: ContentData } = {
     team: [
       {
         id: 1,
-        name: "Yasin Polat",
-        role: "Founder & Co-CEO",
-        bio: "UNILAB Vision’ın kurucusu ve eş yöneticisi olarak, yapay zeka ve biyomühendislik alanlarında disiplinler arası projelere liderlik ediyor. Stratejik vizyonuyla, yenilikçi ve sürdürülebilir çözümler geliştiriyor.",
-        image: "/tr/yasin-polat.webp",
-        socials: {
-          linkedin: "https://www.linkedin.com/in/yasin-polat/",
-          x: "http://x.com/iamyasinpolat",
-          email: "mailto:yasin@unilabvision.com"
-        }
-      },
-      {
-        id: 2,
         name: "Burcu Özmenteşe",
-        role: "Co-CEO",
+        role: "CEO",
         bio: "UNILAB Vision’ın eş yöneticisi olarak, liderlik ve organizasyonel gelişim süreçlerinde kilit rol üstleniyor. Platformumuzun sürdürülebilir büyümesini ve vizyoner ilerleyişini destekliyor.",
         image: "/tr/burcu-nisa-ozmentese.webp",
         socials: {
@@ -218,7 +206,7 @@ const contentData: { [key: string]: ContentData } = {
         }
       },
       {
-        id: 3,
+        id: 2,
         name: "Hatice Eliz Meraklı",
         role: "UNICOM Event Genel Koordinatörü",
         bio: "UNICOM Event'in genel koordinatörü olarak, bilim ve teknoloji temelli etkinliklerin planlanmasında ve yürütülmesinde aktif rol alıyor. Katılımcılara ilham veren deneyimler oluşturma vizyonunu benimsiyor.",
@@ -228,17 +216,6 @@ const contentData: { [key: string]: ContentData } = {
           email: "haticeeliz@unilabvision.com"
         }
       },
-      {
-        id: 4,
-        name: "Hatice Kübra Orhan",
-        role: "Darkpost Media Genel Koordinatörü",
-        bio: "Dark Science dergimizin yayın süreçlerini yöneten Kübra, Darkpost Media'nın genel koordinatörü olarak medya üretimi, içerik yönetimi ve kitle etkileşimi alanlarında stratejik çalışmalar yürütüyor.",
-        image: "/tr/kubra-orhan.webp",
-        socials: {
-          linkedin: "https://www.linkedin.com/in/hatice-k%C3%BCbra-orhan-a34142325/",
-          email: "haticekubra@unilabvision.com"
-        }
-      }
     ],
     history: [
       {
@@ -303,20 +280,8 @@ const contentData: { [key: string]: ContentData } = {
     team: [
     {
       id: 1,
-      name: "Yasin Polat",
-      role: "Founder & Co-CEO",
-      bio: "As the founder of UNILAB Vision, he leads with a vision to unleash the potential of young people in science and technology.",
-      image: "/tr/yasin-polat.webp", // Güncellendi
-      socials: {
-        linkedin: "https://www.linkedin.com/in/yasin-polat/", // Güncellendi
-        x: "http://x.com/iamyasinpolat", // Güncellendi
-        email: "mailto:yasin@unilabvision.com" // Güncellendi
-      }
-    },
-    {
-      id: 2,
       name: "Burcu Nisa Özmenteşe",
-      role: "Co-CEO",
+      role: "CEO",
       bio: "Specializing in strategic planning and operational management, she leads UNILAB Vision's growth.",
       image: "/tr/burcu-nisa-ozmentese.webp", // Güncellendi
       socials: {
@@ -325,7 +290,7 @@ const contentData: { [key: string]: ContentData } = {
       }
     },
     {
-      id: 3,
+      id: 2,
       name: "Hatice Eliz Meraklı",
       role: "UNICOM Event General Coordinator",
       bio: "With her experience in event management, she organizes effective and inspiring events.",
@@ -334,18 +299,7 @@ const contentData: { [key: string]: ContentData } = {
         linkedin: "https://www.linkedin.com/in/hatice-eliz-merakl%C4%B1/", // Güncellendi
         email: "haticeeliz@unilabvision.com" // Güncellendi
       }
-    },
-    {
-      id: 4,
-      name: "Kübra Orhan",
-      role: "Darkpost Media General Coordinator",
-      bio: "Specializing in media and content strategies, she ensures effective communication with the community.",
-      image: "/tr/kubra-orhan.webp", // Güncellendi
-      socials: {
-        linkedin: "https://www.linkedin.com/in/hatice-k%C3%BCbra-orhan-a34142325/", // Güncellendi
-        email: "haticekubra@unilabvision.com" // Güncellendi
-      }
-      }
+    }
     ],
     history: [
       {
