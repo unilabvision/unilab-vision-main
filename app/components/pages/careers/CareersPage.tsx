@@ -166,7 +166,15 @@ const careerData: { [key: string]: CareerContent } = {
         description: "Join our team that ensures effective communication with the community through media strategies and content production.",
         icon: "darkpost",
         skills: ["Content Creation", "Social Media", "Graphic Design", "Video Production"]
-      }
+      },
+      {
+        id: "unicom",
+        title: "UNICOM Team Application",
+        department: "Digital Marketing",
+        description: "Join our team focused on building strong connections with the community by organizing effective and inspiring events.",
+        icon: "unicom",
+        skills: ["Event Planning", "Digital Marketing", "Communication", "Organization"]
+      },
     ],
     contactTitle: "Get in Touch",
     contactDescription: "For your questions, you can reach us via info@unilabvision.com.",
