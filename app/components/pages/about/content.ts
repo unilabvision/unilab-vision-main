@@ -98,12 +98,6 @@ const content = {
     team: [
       {
         id: 1,
-        name: "Yasin Polat",
-        role: "Founder & Co-CEO",
-        bio: "UNILAB Vision'ın kurucusu olarak, bilim ve teknoloji alanında gençlerin potansiyelini ortaya çıkarma vizyonuyla liderlik ediyor."
-      },
-      {
-        id: 2,
         name: "Burcu Özmenteşe",
         role: "Co-CEO",
         bio: "Stratejik planlama ve operasyonel yönetimde uzmanlaşarak UNILAB Vision'ın büyümesine öncülük ediyor."
@@ -189,12 +183,6 @@ const content = {
     team: [
       {
         id: 1,
-        name: "Yasin Polat",
-        role: "Founder & Co-CEO",
-        bio: "As the founder of UNILAB Vision, he leads with a vision to unleash the potential of young people in science and technology."
-      },
-      {
-        id: 2,
         name: "Burcu Özmenteşe",
         role: "Co-CEO",
         bio: "Specializing in strategic planning and operational management, she leads UNILAB Vision's growth."

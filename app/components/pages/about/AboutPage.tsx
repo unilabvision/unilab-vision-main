@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useMemo, useCallback } from 'react';
 import { Code, Lightbulb, Share2, CalendarDays, Users, Target, Award, Heart, Globe, Search, TrendingUp, Rocket, Building, Handshake, Compass, Eye } from 'lucide-react';
@@ -194,11 +194,17 @@ const contentData: { [key: string]: ContentData } = {
       }
     ],
     team: [
+
       {
         id: 1,
         name: "Burcu Özmenteşe",
+<<<<<<< Updated upstream
         role: "CEO",
         bio: "UNILAB Vision’ın eş yöneticisi olarak, liderlik ve organizasyonel gelişim süreçlerinde kilit rol üstleniyor. Platformumuzun sürdürülebilir büyümesini ve vizyoner ilerleyişini destekliyor.",
+=======
+        role: "Co-CEO",
+        bio: "UNILAB Vision’ın yöneticisi olarak, liderlik ve organizasyonel gelişim süreçlerinde kilit rol üstleniyor. Platformumuzun sürdürülebilir büyümesini ve vizyoner ilerleyişini destekliyor.",
+>>>>>>> Stashed changes
         image: "/tr/burcu-nisa-ozmentese.webp",
         socials: {
           linkedin: "https://www.linkedin.com/in/burcuozmentese/",
@@ -216,6 +222,20 @@ const contentData: { [key: string]: ContentData } = {
           email: "haticeeliz@unilabvision.com"
         }
       },
+<<<<<<< Updated upstream
+=======
+      {
+        id: 3,
+        name: "Hatice Kübra Orhan",
+        role: "Darkpost Media Genel Koordinatörü",
+        bio: "Dark Science dergimizin yayın süreçlerini yöneten Kübra, Darkpost Media'nın genel koordinatörü olarak medya üretimi, içerik yönetimi ve kitle etkileşimi alanlarında stratejik çalışmalar yürütüyor.",
+        image: "/tr/kubra-orhan.webp",
+        socials: {
+          linkedin: "https://www.linkedin.com/in/hatice-k%C3%BCbra-orhan-a34142325/",
+          email: "haticekubra@unilabvision.com"
+        }
+      }
+>>>>>>> Stashed changes
     ],
     history: [
       {
