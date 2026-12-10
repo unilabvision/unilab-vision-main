@@ -91,7 +91,6 @@ const privacyData = {
         id: 'contact', title: 'Başvuru ve İletişim', icon: 'mail', content: [
           'Haklarınıza ilişkin taleplerinizi, kimliğinizi ve talebinizi açıklayan bilgilerle info@unilabvision.com adresine iletebilirsiniz.',
           'Başvurular, niteliğine göre en kısa sürede ve en geç 30 gün içinde ücretsiz olarak sonuçlandırılır. İşlemin ayrıca maliyet gerektirmesi hâlinde mevzuatta belirlenen ücret talep edilebilir.',
-          '• Telefon: +90 (541) 944 46 34',
         ],
       },
       {
@@ -184,7 +183,6 @@ const privacyData = {
         id: 'contact', title: 'Requests and Contact', icon: 'mail', content: [
           'Send privacy requests, together with information identifying you and explaining the request, to info@unilabvision.com.',
           'Requests are answered free of charge as soon as possible and no later than 30 days, depending on their nature. A statutory fee may apply where responding creates an additional cost.',
-          '• Phone: +90 (541) 944 46 34',
         ],
       },
       {
