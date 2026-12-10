@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
+import Link from 'next/link';
 import HCaptcha from '@hcaptcha/react-hcaptcha';
 import { Shield, CheckCircle, AlertCircle, Loader, Mail } from 'lucide-react';
 
@@ -25,6 +26,7 @@ interface FormErrors {
   email?: string;
   general?: string;
   captcha?: string;
+  marketingConsent?: string;
 }
 
 const NewsletterForm: React.FC<NewsletterFormProps> = ({ locale }) => {
@@ -48,6 +50,9 @@ const NewsletterForm: React.FC<NewsletterFormProps> = ({ locale }) => {
       tryAgainButton: "Tekrar Dene",
       newsletterTitle: "Bültenimize Abone Olun",
       newsletterDescription: "En son haberler ve güncellemeler için newsletter'ımıza abone olun.",
+      consentText: "UNILAB Vision bültenini ve ilgili elektronik iletileri almak istiyorum.",
+      privacyNotice: "Kişisel verilerinizin işlenmesi hakkında Gizlilik Politikası'nı inceleyin.",
+      consentError: "Bültene abone olmak için elektronik ileti onayı vermelisiniz.",
     },
     en: {
       nameLabel: "First Name",
@@ -68,6 +73,9 @@ const NewsletterForm: React.FC<NewsletterFormProps> = ({ locale }) => {
       tryAgainButton: "Try Again",
       newsletterTitle: "Subscribe to Newsletter",
       newsletterDescription: "Subscribe to our newsletter for the latest news and updates.",
+      consentText: "I want to receive the UNILAB Vision newsletter and related electronic communications.",
+      privacyNotice: "Review the Privacy Policy for information about how your personal data is processed.",
+      consentError: "You must consent to electronic communications to subscribe.",
     },
   };
 
@@ -89,6 +97,7 @@ const NewsletterForm: React.FC<NewsletterFormProps> = ({ locale }) => {
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [submissionId, setSubmissionId] = useState<string>('');
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [marketingConsent, setMarketingConsent] = useState(false);
   
   const formRef = useRef<HTMLFormElement>(null);
   const captchaRef = useRef<HCaptcha>(null);
@@ -196,6 +205,10 @@ const NewsletterForm: React.FC<NewsletterFormProps> = ({ locale }) => {
       newErrors.captcha = t.hcaptchaError;
     }
 
+    if (!marketingConsent) {
+      newErrors.marketingConsent = t.consentError;
+    }
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -221,6 +234,7 @@ const NewsletterForm: React.FC<NewsletterFormProps> = ({ locale }) => {
       deviceType: prev.deviceType,
     }));
     setErrors({});
+    setMarketingConsent(false);
     
     if (formRef.current) {
       formRef.current.reset();
@@ -256,6 +270,7 @@ const NewsletterForm: React.FC<NewsletterFormProps> = ({ locale }) => {
         honeypot: formData.honeypot,
         timestamp: formData.timestamp,
         hCaptchaToken: captchaToken,
+        marketingConsent,
         type: 'newsletter', // Newsletter subscription type
       };
 
@@ -552,9 +567,38 @@ const NewsletterForm: React.FC<NewsletterFormProps> = ({ locale }) => {
           </div>
 
           <div>
+            <label className="flex items-start gap-3 text-sm text-neutral-700 dark:text-neutral-300">
+              <input
+                type="checkbox"
+                checked={marketingConsent}
+                onChange={(event) => {
+                  setMarketingConsent(event.target.checked);
+                  if (errors.marketingConsent) {
+                    setErrors((current) => ({ ...current, marketingConsent: undefined }));
+                  }
+                }}
+                className="mt-1 h-4 w-4 rounded border-neutral-300 accent-[#990000]"
+                disabled={isSubmitting}
+                required
+              />
+              <span>{t.consentText}</span>
+            </label>
+            {errors.marketingConsent && (
+              <p className="mt-2 text-sm text-red-600 dark:text-red-400">{errors.marketingConsent}</p>
+            )}
+            <Link
+              href={locale === 'en' ? '/en/privacy' : '/tr/gizlilik'}
+              className="mt-2 inline-block text-xs text-[#990000] dark:text-red-300 underline underline-offset-2"
+              target="_blank"
+            >
+              {t.privacyNotice}
+            </Link>
+          </div>
+
+          <div>
             <button
               type="submit"
-              disabled={isSubmitting || !captchaToken}
+              disabled={isSubmitting || !captchaToken || !marketingConsent}
               className="w-full bg-[#a90013] hover:bg-[#8a0010] dark:bg-[#a90013] dark:hover:bg-[#8a0010] text-white py-3 px-8 rounded-sm text-md font-medium transition-colors flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed"
             >
               {isSubmitting ? (

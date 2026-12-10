@@ -9,6 +9,7 @@ interface TermsConditionsProps {
 
 const termsData = {
   tr: {
+    lastUpdated: "Son güncelleme: 10 Aralık 2026",
     footerTitle: "Önemli Hatırlatma",
     footerContent: "Bu şartlar ve koşullar, UNILAB Vision başvuru platformunu kullanarak kabul etmiş olduğunuz yasal yükümlülükleri içermektedir. Platformumuzu kullanmaya devam ederek, bu şart ve koşullara uyacağınızı taahhüt etmiş sayılırsınız. Herhangi bir sorunuz veya belirsizlik durumunda, lütfen bizimle iletişime geçmekten çekinmeyin.",
     sections: [
@@ -19,7 +20,7 @@ const termsData = {
         content: [
           "UNILAB Vision platformuna hoş geldiniz. Bu şartlar ve koşullar, platformumuzun kullanımına ilişkin kuralları, hakları ve yükümlülükleri belirler.",
           "Platformu kullanarak, bu şartları okuduğunuzu, anladığınızı ve kabul ettiğinizi beyan etmiş olursunuz. Şartları kabul etmiyorsanız, lütfen platformu kullanmayınız.",
-          "Bu şartlar, Türkiye Cumhuriyeti yasalarına tabidir ve İstanbul mahkemeleri yetkilidir."
+          "Bu şartlar Türkiye Cumhuriyeti hukukuna tabidir. Tüketici ve veri sahibi olarak emredici mevzuattan doğan haklarınız ile kanunen yetkili mercilere başvuru hakkınız saklıdır."
         ]
       },
       {
@@ -53,11 +54,11 @@ const termsData = {
         title: "İçerik ve Başvuru Materyalleri",
         icon: "filetext",
         content: [
-          "Platform üzerindeki tüm içerik, tasarım, logo ve materyaller UNILAB Vision'ın fikri mülkiyetidir.",
+          "Platform üzerindeki UNILAB Vision'a ait içerik, tasarım, logo ve materyaller fikri mülkiyet mevzuatıyla korunur. Üçüncü taraflara ait içeriklerin hakları ilgili hak sahiplerine aittir.",
           "Başvuru sırasında gönderdiğiniz belge ve materyallerin telif hakkına sahip olduğunuzu beyan edersiniz.",
           "Gönderilen başvuru materyalleri değerlendirme sürecinde UNILAB Vision tarafından incelenebilir.",
           "Üçüncü taraf içeriklerinin kullanımında ilgili telif hakkı sahiplerinin izni alınmalıdır.",
-          "Başvuru materyalleriniz onaylandığında platform üzerinde yayınlanabilir."
+          "Başvuru materyalleriniz, ayrıca izin vermediğiniz veya ilgili başvuru koşullarında açıkça belirtilmediği sürece kamuya açık biçimde yayınlanmaz."
         ]
       },
       {
@@ -77,11 +78,11 @@ const termsData = {
         title: "Sorumluluk Reddi",
         icon: "alerttriangle",
         content: [
-          "UNILAB Vision, platform kullanımından doğabilecek dolaylı zararlardan sorumlu tutulamaz.",
+          "UNILAB Vision'ın sorumluluğu, yürürlükteki emredici mevzuatın izin verdiği ölçüde sınırlandırılabilir; kasıt, ağır kusur veya kanunen sınırlandırılamayan sorumluluk halleri saklıdır.",
           "Platform üzerindeki bilgilerin doğruluğu ve güncelliği için azami özen gösterilir ancak garanti verilmez.",
-          "Üçüncü taraf bağlantıları ve içeriklerinden UNILAB Vision sorumlu değildir.",
-          "Kullanıcıların platformu kendi risk ve sorumluluklarında kullandıkları kabul edilir.",
-          "Veri kaybı, sistem arızaları veya güvenlik ihlalleri nedeniyle oluşabilecek zararlar için sorumluluk kabul edilmez."
+          "Üçüncü taraf bağlantıları yalnızca kolaylık amacıyla sunulur; bu sitelerin içerik ve veri işleme uygulamaları kendi sorumluluklarındadır.",
+          "Kullanıcılar cihaz ve hesap güvenliklerini korumak, platformu hukuka ve bu koşullara uygun kullanmakla sorumludur.",
+          "Bu bölüm, yürürlükteki mevzuat uyarınca sahip olduğunuz tazminat ve diğer başvuru haklarını ortadan kaldırmaz."
         ]
       },
       {
@@ -145,6 +146,7 @@ const termsData = {
     ]
   },
   en: {
+    lastUpdated: "Last updated: December 10, 2026",
     footerTitle: "Important Notice",
     footerContent: "These terms and conditions contain the legal obligations you have agreed to by using the UNILAB Vision application platform. By continuing to use our platform, you are deemed to have committed to comply with these terms and conditions. If you have any questions or uncertainties, please do not hesitate to contact us.",
     sections: [
@@ -155,7 +157,7 @@ const termsData = {
         content: [
           "Welcome to the UNILAB Vision platform. These terms and conditions set out the rules, rights and obligations regarding the use of our application platform.",
           "By using the platform, you declare that you have read, understood and accepted these terms. If you do not accept the terms, please do not use the platform.",
-          "These terms are subject to the laws of the Republic of Turkey and Istanbul courts have jurisdiction."
+          "These terms are governed by the laws of the Republic of Türkiye. Your mandatory rights as a consumer or data subject and your right to apply to any authority with statutory jurisdiction remain unaffected."
         ]
       },
       {
@@ -163,7 +165,7 @@ const termsData = {
         title: "Platform Usage",
         icon: "user",
         content: [
-          "UNILAB Vision is a application platform designed for scientific events, training and academic activities.",
+          "UNILAB Vision is an application platform designed for scientific events, training and academic activities.",
           "You may only use the platform for legal purposes. The following activities are strictly prohibited:",
           "• Sending content that violates the rights of others",
           "• Applying with false information or documents",
@@ -189,11 +191,11 @@ const termsData = {
         title: "Content and Application Materials",
         icon: "filetext",
         content: [
-          "All content, design, logos and materials on the platform are the intellectual property of UNILAB Vision.",
+          "Content, designs, logos and materials owned by UNILAB Vision are protected by intellectual property laws. Rights in third-party content remain with their respective owners.",
           "You declare that you own the copyright to the documents and materials you submit during application.",
           "Submitted application materials may be reviewed by UNILAB Vision during the evaluation process.",
           "Permission from the relevant copyright holders must be obtained when using third party content.",
-          "Your application materials may be published on the platform when approved."
+          "Your application materials will not be made public unless you separately permit publication or the relevant application terms clearly state this."
         ]
       },
       {
@@ -213,11 +215,11 @@ const termsData = {
         title: "Liability Disclaimer",
         icon: "alerttriangle",
         content: [
-          "UNILAB Vision cannot be held responsible for indirect damages that may arise from platform use.",
+          "UNILAB Vision's liability may be limited only to the extent permitted by mandatory law; liability that cannot legally be excluded, including wilful misconduct or gross negligence, remains unaffected.",
           "Maximum care is taken for the accuracy and timeliness of information on the platform, but no guarantee is given.",
-          "UNILAB Vision is not responsible for third party links and content.",
-          "It is accepted that users use the platform at their own risk and responsibility.",
-          "No liability is accepted for damages that may occur due to data loss, system failures or security breaches."
+          "Third-party links are provided for convenience; those sites remain responsible for their content and data practices.",
+          "Users are responsible for protecting their devices and account information and for using the platform lawfully and in accordance with these terms.",
+          "Nothing in this section removes any right to compensation or remedy available under applicable law."
         ]
       },
       {
@@ -306,6 +308,9 @@ export default function TermsConditions({ locale = 'tr' }: TermsConditionsProps)
       {/* Content Sections */}
       <section className="py-12 bg-white dark:bg-neutral-900">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <p className="mb-10 text-sm text-neutral-500 dark:text-neutral-400">
+            {content.lastUpdated}
+          </p>
           <div className="space-y-12">
             {content.sections.map((section, index) => (
               <div key={section.id} className="text-left">

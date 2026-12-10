@@ -43,6 +43,7 @@ interface NewsletterSubmission {
   honeypot: string;
   timestamp: number;
   hCaptchaToken: string;
+  marketingConsent: boolean;
   type: string;
 }
 
@@ -547,6 +548,13 @@ export async function POST(request: NextRequest) {
     if (!body.firstName?.trim() || !body.lastName?.trim() || !body.email?.trim()) {
       return NextResponse.json(
         { error: 'Missing required fields' },
+        { status: 400 }
+      );
+    }
+
+    if (body.marketingConsent !== true) {
+      return NextResponse.json(
+        { error: 'Electronic communication consent is required' },
         { status: 400 }
       );
     }

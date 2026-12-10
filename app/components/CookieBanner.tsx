@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Cookie, X, Settings, Check } from 'lucide-react';
+import { CONSENT_EVENT } from './ConsentScripts';
 
 interface CookieBannerProps {
   locale?: string;
@@ -29,6 +30,7 @@ interface CookieData {
   termsLink: string;
   settingsTitle: string;
   settingsDescription: string;
+  managePreferences: string;
   essential: CookieType;
   analytics: CookieType;
   marketing: CookieType;
@@ -51,6 +53,7 @@ const cookieData: Record<string, CookieData> = {
     termsLink: '/tr/sartlar-ve-kosullar',
     settingsTitle: 'Çerez Ayarları',
     settingsDescription: 'Hangi çerez türlerini kabul etmek istediğinizi seçebilirsiniz:',
+    managePreferences: 'Çerez tercihleri',
     essential: {
       title: 'Zorunlu Çerezler',
       description: 'Web sitesinin temel işlevleri için gerekli çerezler. Bu çerezler devre dışı bırakılamaz.',
@@ -87,6 +90,7 @@ const cookieData: Record<string, CookieData> = {
     termsLink: '/en/terms',
     settingsTitle: 'Cookie Settings',
     settingsDescription: 'You can choose which types of cookies you want to accept:',
+    managePreferences: 'Cookie preferences',
     essential: {
       title: 'Essential Cookies',
       description: 'Cookies required for basic website functionality. These cookies cannot be disabled.',
@@ -132,7 +136,37 @@ export default function CookieBanner({ locale = 'tr' }: CookieBannerProps) {
       }, 1000);
       return () => clearTimeout(timer);
     }
+
+    try {
+      setCookiePreferences((current) => ({
+        ...current,
+        ...JSON.parse(cookieConsent),
+        essential: true,
+      }));
+    } catch {
+      localStorage.removeItem('cookie-consent');
+      setIsVisible(true);
+    }
   }, []);
+
+  const savePreferences = (preferences: typeof cookiePreferences) => {
+    let analyticsWasAllowed = false;
+    try {
+      const previous = localStorage.getItem('cookie-consent');
+      analyticsWasAllowed = previous ? JSON.parse(previous).analytics === true : false;
+    } catch {
+      analyticsWasAllowed = false;
+    }
+
+    localStorage.setItem('cookie-consent', JSON.stringify(preferences));
+    window.dispatchEvent(new Event(CONSENT_EVENT));
+    setCookiePreferences(preferences);
+    setIsVisible(false);
+
+    if (analyticsWasAllowed && !preferences.analytics) {
+      window.location.reload();
+    }
+  };
 
   const handleAcceptAll = () => {
     const allPreferences = {
@@ -141,13 +175,11 @@ export default function CookieBanner({ locale = 'tr' }: CookieBannerProps) {
       marketing: true,
       functional: true,
     };
-    localStorage.setItem('cookie-consent', JSON.stringify(allPreferences));
-    setIsVisible(false);
+    savePreferences(allPreferences);
   };
 
   const handleAcceptSelected = () => {
-    localStorage.setItem('cookie-consent', JSON.stringify(cookiePreferences));
-    setIsVisible(false);
+    savePreferences(cookiePreferences);
   };
 
   const handleRejectAll = () => {
@@ -157,8 +189,7 @@ export default function CookieBanner({ locale = 'tr' }: CookieBannerProps) {
       marketing: false,
       functional: false,
     };
-    localStorage.setItem('cookie-consent', JSON.stringify(minimalPreferences));
-    setIsVisible(false);
+    savePreferences(minimalPreferences);
   };
 
   const togglePreference = (key: keyof typeof cookiePreferences) => {
@@ -169,7 +200,22 @@ export default function CookieBanner({ locale = 'tr' }: CookieBannerProps) {
     }));
   };
 
-  if (!isVisible) return null;
+  if (!isVisible) {
+    return (
+      <button
+        type="button"
+        onClick={() => {
+          setShowSettings(true);
+          setIsVisible(true);
+        }}
+        className="fixed bottom-4 left-4 z-40 flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-2 text-xs text-neutral-700 shadow-md transition-colors hover:bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700"
+        aria-label={content.managePreferences}
+      >
+        <Cookie className="h-4 w-4" aria-hidden="true" />
+        <span className="hidden sm:inline">{content.managePreferences}</span>
+      </button>
+    );
+  }
 
   return (
     <div className="fixed bottom-6 left-6 right-6 sm:right-auto z-50 max-w-md sm:max-w-md animate-in slide-in-from-bottom-5 duration-500">

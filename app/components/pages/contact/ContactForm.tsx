@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
+import Link from 'next/link';
 import HCaptcha from '@hcaptcha/react-hcaptcha';
 import { Shield, CheckCircle, AlertCircle, Loader } from 'lucide-react';
 
@@ -55,6 +56,8 @@ const ContactForm: React.FC<ContactFormProps> = ({ locale }) => {
       spamProtectionText: "Bu formda spam koruması ve güvenlik doğrulaması bulunmaktadır.",
       hcaptchaError: "Lütfen robot olmadığınızı doğrulayın.",
       tryAgainButton: "Tekrar Dene",
+      privacyNoticePrefix: "Formu gönderdiğinizde kişisel verileriniz talebinizi yanıtlamak amacıyla işlenir. Ayrıntılar için",
+      privacyNoticeLink: "Gizlilik Politikası'nı inceleyin.",
     },
     en: {
       nameLabel: "First Name",
@@ -78,6 +81,8 @@ const ContactForm: React.FC<ContactFormProps> = ({ locale }) => {
       spamProtectionText: "This form has spam protection and security verification.",
       hcaptchaError: "Please verify that you are not a robot.",
       tryAgainButton: "Try Again",
+      privacyNoticePrefix: "When you submit this form, your personal data is processed to respond to your request. For details, review our",
+      privacyNoticeLink: "Privacy Policy.",
     },
   };
 
@@ -589,6 +594,17 @@ const ContactForm: React.FC<ContactFormProps> = ({ locale }) => {
             <Shield className="w-4 h-4 mr-2 flex-shrink-0" />
             {t.spamProtectionText}
           </div>
+
+          <p className="text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
+            {t.privacyNoticePrefix}{' '}
+            <Link
+              href={locale === 'en' ? '/en/privacy' : '/tr/gizlilik'}
+              className="text-[#990000] dark:text-red-300 underline underline-offset-2"
+              target="_blank"
+            >
+              {t.privacyNoticeLink}
+            </Link>
+          </p>
 
           <div>
             <button
